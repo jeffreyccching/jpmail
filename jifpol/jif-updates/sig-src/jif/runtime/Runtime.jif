@@ -1,0 +1,40 @@
+package jif.runtime;
+
+import java.io.*;
+import java.security.PublicKey;
+import java.security.PrivateKey;
+
+public class Runtime[principal P]
+{
+    private Runtime(principal{this} pp) {}
+
+    public static native Runtime[P] getRuntime() throws SecurityException;
+    public static native Runtime[P] getRuntime(String{P:} keyStoreFilename, char[]{P:} password, String{P:} trustedCAfilename) throws SecurityException;
+    
+    //public native Principal{} getUser(); // retrieves user from a particular Runtime environment (has added delegations!)
+    public static native principal{} user();
+
+    public native PublicKey{name} getPublicKey(String name); // maybe it should be {}? or {this}?
+    public native PrivateKey{P:} getPrivateKey();
+    
+    public native FileOutputStream[{*L}]{*L;L} openFileWrite(String{*L} name, boolean{*L} append, label L)
+	throws (IOException{*L;L}, SecurityException{*L;L});
+    public native FileInputStream[{*L}]{*L;L} openFileRead(String{*L} name, label L)
+	throws (FileNotFoundException{*L;L}, SecurityException{*L;L});
+
+    public native PrintStream[{*L}]{*L;L} stdout(label L) throws (SecurityException{*L;L});
+    public native InputStream[{*L}]{*L;L} stdin(label L) throws (SecurityException{*L;L});
+    public native PrintStream[{*L}]{*L;L} stderr(label L) throws (SecurityException{*L;L});
+
+    //the default label is {P:}
+    public native PrintStream[{P:}]{P:} err();
+    public native PrintStream[{P:}]{P:} out();
+    public native InputStream[{P:}]{P:} in();
+    public native InputStream[{*L}]{*L;L} in(label L);
+    
+    // current time, but only to accuracy of the day.
+    public static native int{} currentYear();
+    public static native int{} currentMonth();
+    public static native int{} currentDayOfMonth();    
+}
+

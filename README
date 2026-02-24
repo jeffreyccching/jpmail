@@ -1,0 +1,44 @@
+/* *****************************************************************************
+*
+*   FILE          :README
+*   Project       :JPmail
+*   Description   :Quick install instructions and project layout
+*				  
+*   Last Modified :Tue Apr 11 14:35:59 EDT 2006
+*
+*  Copyright (c) 2006 The Pennsylvania State University
+*  Systems and Internet Infrastructure Security Laboratory
+*
+******************************************************************************/
+
+QUICK INSTALL instructions
+1. unpack jpmail-full-latest.tgz in a user directory
+> tar xzf jpmail-full-latest.tgz
+2. update the Jif compiler with our runtime extensions (may require sudo depending on your installation of Jif)
+> ant jif-update
+3. Run ant with JPmail target
+> ant jpmail
+4. set up the demo
+> ant demo
+5. Now you can run ./jpsendmail to a send a message and ./jpgetmail to read it.
+The demo account uses mail.properties and policy.properties to establish a basic policy with alice, bob and bono
+as well as the siis and nsrc groups.  The demo files as set up the appropriate passwords for the keystore
+and mail accounts, tailor-made for alice, bob and bono.  If you'd like to switch users (the default is bono),
+just change the user in mail.properties and run "ant demo" again.
+
+As a test, call jpsendmail as bono and send a mail with label alice.
+Then run jpgetmail and see how Jif prevents bono from reading alice's mail.
+Finally, switch to alice (change user in mail.properties to alice) and rerun "ant demo"
+and then read the mail successfully with alice.
+
+---------------
+For more complicated experiments and establishing one's own keys and keystores,
+4. Set up user account info
+edit mail.properties and policy.properties to give the appropriate values.
+5. Set up certificates and a keystore
+This is the most complicated step.  To do this in a realistic way,
+you must set up a certificate authority (CA) and each user should have a keystore,
+generate a key pair, get the CA to sign the public key certificate and distribute 
+the certificate.  The names used for the alias in each certificate must be consistent
+with the principal names in the policy file.  These steps are described in detail in
+$BASEDIR/jifpol/policies/CA-HOWTO.txt
